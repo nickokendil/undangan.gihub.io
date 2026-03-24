@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+    
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #f5f1eb;
+        color: #4a3f35;
+        overflow-x: hidden;
+    }
+    
+ /* WRAPPER */
+.envelope-wrapper {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #f5f1eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* AMPLOP */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #e6d3b3;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* FLAP */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #d2b48c;
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    transform-origin: top;
+    transition: 0.8s ease;
+    z-index: 3;
+}
+
+/* BAGIAN BAWAH AMPLOP */
+.envelope::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #cbb08a;
+    clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+    bottom: 0;
+    z-index: 1;
+}
+
+/* ISI SURAT */
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 75%;
+    background: #fffaf5;
+    top: 25%; /* INI KUNCI */
+    left: 7.5%;
+    border-radius: 6px;
+    text-align: center;
+    padding-top: 30px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    transition: 0.8s ease;
+    z-index: 2;
+}
+
+/* ANIMASI */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-130px);
+}
+
+/* HILANG */
+.envelope-wrapper.hide {
+    opacity: 0;
+    pointer-events: none;
+    transition: 1s;
+}
+    .container {
+        max-width: 420px;
+        margin: auto;
+        background: #fffaf5;
+        min-height: 100vh;
+        padding: 20px;
+        border: 1px solid #e0d6c9;
+    }
+
+    .section {
+        text-align: center;
+        padding: 50px 20px;
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 1s;
+    }
+
+    .section.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h1, h2 {
+        font-family: 'Playfair Display', serif;
+    }
+
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #a58b6f;
+    }
+
+    .names {
+        font-size: 26px;
+        margin: 10px 0;
+    }
+
+    .divider {
+        width: 50px;
+        height: 2px;
+        background: #c7a17a;
+        margin: 15px auto;
+    }
+
+    .info {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: 1px solid #c7a17a;
+        color: #c7a17a;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .box {
+        background: #f0e6db;
+        padding: 10px;
+        border-radius: 8px;
+        width: 60px;
+    }
+
+    .box span {
+        display: block;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .copy-btn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    background: #c7a17a;
+    color: white;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    /* MUSIC BUTTON */
+    .music-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #c7a17a;
+        color: white;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .rekening-box {
+    background: #f0e6db;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+    <div class="envelope-wrapper" id="envelope">
+    <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+    <p>Undangan Pernikahan</p>
+    <h2>Bagus & Yuni</h2>
+
+</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- COVER -->
+    <div class="section">
+        <div class="subtitle">THE WEDDING OF</div>
+        <h1>Bagus & Yuni</h1>
+        <p>Minggu, 5 April 2026</p>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown">
+            <div class="box"><span id="d">0</span>Hari</div>
+            <div class="box"><span id="h">0</span>Jam</div>
+            <div class="box"><span id="m">0</span>Menit</div>
+            <div class="box"><span id="s">0</span>Detik</div>
+        </div>
+    </div>
+
+    <!-- AYAT -->
+    <div class="section">
+        <em>وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</em>
+        <p class="info">
+            “
+Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu merasa tenang dan tentram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir.”
+            <br><br>(QS. Ar-Rum: 21)
+        </p>
+    </div>
+
+    <!-- MEMPELAI -->
+    <div class="section">
+        <h2>Mempelai</h2>
+        <div class="divider"></div>
+
+        <div class="names">Bagus Sugianto</div>
+        <p class="info">Putra Bapak Subowo & Ibu Nursolihah</p>
+
+        <div class="names">&</div>
+
+        <div class="names">Yuni Cahyani</div>
+        <p class="info">Putri Bapak Suwarno & Ibu Raminah</p>
+    </div>
+
+    <!-- ACARA -->
+    <div class="section">
+        <h2>Akad & Resepsi</h2>
+        <div class="divider"></div>
+        <p class="info">
+            Minggu, 5 April 2026<br>
+            08.30 WIB - Selesai<br>
+            Dk. Dulang, Jepon, Blora
+            <br>
+    <a class="btn" href="https://maps.app.goo.gl/J864Rz1D75dQZqg8A">
+        Buka Maps
+    </a>
+        </p>
+            
+    </div>
+
+<div class="section">
+    <h2>Kado</h2>
+    
+    <div class="divider"></div>
+<small>
+        Doa restu anda merupakan karunia yang sangat berarti bagi kedua mempelai. Namun jika memberi adalah ungkapan tanda kasih anda, anda dapat menggunakan fitur berikut
+
+    </small>
+    <div class="rekening-box">
+        <strong>Mandiri</strong><br>
+        <span id="rek1">127901007292507</span><br>
+        a.n Bagus Sugianto<br>
+        <button class="copy-btn" onclick="copyRek('rek1')">Copy</button>
+    </div>
+</div>
+ 
+
+<script>
+
+
+
+function copyRek(id){
+    const text = document.getElementById(id).innerText;
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.appendChild(textarea);
+
+    textarea.select();
+    textarea.setSelectionRange(0, 99999); // mobile support
+
+    document.execCommand("copy");
+
+    document.body.removeChild(textarea);
+
+    alert("Nomor rekening berhasil disalin");
+}
+
+
+
+
+// AMPLOP
+const envelope = document.getElementById("envelope");
+envelope.addEventListener("click", () => {
+    envelope.querySelector(".envelope").classList.add("open");
+
+    setTimeout(() => {
+        envelope.classList.add("hide");
+        document.body.style.overflow = "auto";
+        document.getElementById("music").play();
+    }, 1000);
+});
+
+    // ANIMASI SCROLL
+    const sections = document.querySelectorAll('.section');
+    window.addEventListener('scroll', () => {
+        sections.forEach(sec => {
+            const pos = sec.getBoundingClientRect().top;
+            if (pos < window.innerHeight - 100) {
+                sec.classList.add('show');
+            }
+        });
+    });
+
+    // MUSIC
+    const music = document.getElementById("music");
+    function toggleMusic(){
+        if(music.paused){
+            music.play();
+        } else {
+            music.pause();
+        }
+    }
+
+    // COUNTDOWN
+    const target = new Date("April 5, 2026 08:30:00").getTime();
+
+    setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        document.getElementById("d").innerText = Math.floor(diff / (1000*60*60*24));
+        document.getElementById("h").innerText = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+        document.getElementById("m").innerText = Math.floor((diff % (1000*60*60))/(1000*60));
+        document.getElementById("s").innerText = Math.floor((diff % (1000*60))/1000);
+    }, 1000);
+</script>
+
+</body>
+</html>
